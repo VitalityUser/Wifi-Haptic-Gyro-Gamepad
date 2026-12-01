@@ -2,6 +2,23 @@ plugins {
     id 'com.android.application'
 }
 
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+def ksFilePath = System.getenv('ANDROID_KEYSTORE_FILE') ?: keystoreProps.getProperty('storeFile')
+def ksPassword = System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: keystoreProps.getProperty('storePassword')
+def ksKeyAlias = System.getenv('ANDROID_KEY_ALIAS') ?: keystoreProps.getProperty('keyAlias')
+def ksKeyPassword = System.getenv('ANDROID_KEY_PASSWORD') ?: keystoreProps.getProperty('keyPassword')
+
+def ksFile = ksFilePath ? (new File(ksFilePath).isAbsolute() ? new File(ksFilePath) : rootProject.file(ksFilePath)) : null
+def hasReleaseSigning = ksFile != null && ksPassword && ksKeyAlias && ksKeyPassword && ksFile.exists()
+
+def ciVersionCode = System.getenv('VERSION_CODE')?.isInteger() ? System.getenv('VERSION_CODE').toInteger() : 1
+def ciVersionName = System.getenv('VERSION_NAME') ?: '1.0.0'
+
 android {
     namespace 'com.antigravity.wifigamepad'
     compileSdk 35
@@ -11,14 +28,28 @@ android {
         applicationId 'com.antigravity.wifigamepad'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '1.0.0'
+        versionCode ciVersionCode
+        versionName ciVersionName
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile ksFile
+                storePassword ksPassword
+                keyAlias ksKeyAlias
+                keyPassword ksKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
         debug {
             applicationIdSuffix ""

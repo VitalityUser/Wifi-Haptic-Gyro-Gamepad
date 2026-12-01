@@ -7,6 +7,12 @@ android/app/build/
 android/local.properties
 local.properties
 
+# Keystore & Signing secrets (NEVER commit these)
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+
 # IDE & Editor files
 .idea/
 *.iml
