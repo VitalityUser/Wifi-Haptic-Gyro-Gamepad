@@ -1,10 +1,11 @@
 <div align="center">
-  <img src="screenshots/app_icon.png" alt="ArachnidPad WiFi Gamepad App Icon" width="128" style="border-radius: 28px;" />
-  <h1>ArachnidPad 🕷️ — WiFi Gamepad (Crimson Arachnid Edition)</h1>
+  <img src="screenshots/app_icon.png" alt="Wifi-Haptic-Gyro-Gamepad App Icon" width="128" style="border-radius: 28px;" />
+  <h1>Wifi-Haptic-Gyro-Gamepad 🎮</h1>
   <p><b>Ultra-Low Latency Android Wi-Fi Game Controller for Windows PC &amp; macOS (MacBook) with ViGEmBus Controller Emulation, Force Feedback Rumble, Gyro Motion &amp; 4-Player Local Co-Op</b><br/><i>UI Design &amp; Art Direction by <a href="https://github.com/vitalityuser">@vitalityuser</a></i></p>
 
   <p>
-    <a href="https://github.com/VitalityUser/wifi-gamepad/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-FF1744?style=for-the-badge&logo=xbox&logoColor=white" alt="Latest Release" /></a>
+    <a href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-FF1744?style=for-the-badge&logo=xbox&logoColor=white" alt="Latest Release" /></a>
+    <a href="https://wifi-gamepad-website.vercel.app/"><img src="https://img.shields.io/badge/Website-Live_Landing_Page-00E5FF?style=for-the-badge&logo=vercel&logoColor=black" alt="Website" /></a>
     <img src="https://img.shields.io/badge/Platform-Android_8.0%2B-22D3EE?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
     <img src="https://img.shields.io/badge/Windows-10_%2F_11_(Xbox_360)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
     <img src="https://img.shields.io/badge/macOS-MacBook_%2F_iMac-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Support" />
@@ -114,14 +115,14 @@
 ## ⚡ Quick Start &amp; Installation
 
 ### 📥 1-Click Pre-Built Downloads
-- **📱 Android Controller App**: **[`WiFiGamepad.apk`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/WiFiGamepad.apk)**
-- **💻 Windows PC Server Package**: **[`ArachnidPad-PC-Server.zip`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-PC-Server.zip)**
-- **🍎 macOS Server Package**: **[`ArachnidPad-Mac-Server.zip`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-Mac-Server.zip)**
+- **📱 Android Controller App**: **[`Wifi-Haptic-Gyro-Gamepad.apk`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk)**
+- **💻 Windows PC Server Package**: **[`Wifi-Haptic-Gyro-Gamepad-PC-Server.zip`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-PC-Server.zip)**
+- **🍎 macOS Server Package**: **[`Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip)**
 
 ---
 
 ### Step 1A: Setup on Windows PC (Windows 10 / 11)
-1. Download and extract **[`ArachnidPad-PC-Server.zip`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-PC-Server.zip)**.
+1. Download and extract **[`Wifi-Haptic-Gyro-Gamepad-PC-Server.zip`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-PC-Server.zip)**.
 2. Double-click **`start_server.bat`** (or run `python server.py`).
 3. *If ViGEmBus is not yet installed*: Click the **"📥 1-Click Install ViGEm Driver"** button inside the server dashboard, then restart the server.
 4. The server dashboard will open and show your PC's Wi-Fi IP address.
@@ -129,7 +130,7 @@
 ---
 
 ### Step 1B: Setup on macOS (MacBook Pro / Air, Mac mini, iMac)
-1. Download and extract **[`ArachnidPad-Mac-Server.zip`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-Mac-Server.zip)**.
+1. Download and extract **[`Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip)**.
 2. Double-click **`start_server.command`** (or run `python3 server_mac.py` in Terminal).
 3. *Accessibility Permission*: Go to **System Settings > Privacy &amp; Security > Accessibility** and ensure Terminal / Python is checked to allow game inputs.
 4. The server dashboard will display your Mac's Wi-Fi IP address.
@@ -137,7 +138,7 @@
 ---
 
 ### Step 2: Install the Android App
-- Download and open **[`WiFiGamepad.apk`](https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/WiFiGamepad.apk)** on your Android device (Android 8.0 or newer).
+- Download and open **[`Wifi-Haptic-Gyro-Gamepad.apk`](https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk)** on your Android device (Android 8.0 or newer).
 - Grant vibration permissions when prompted.
 
 ---
@@ -185,5 +186,6 @@ struct __attribute__((__packed__)) GamepadPacket {
 
 ## 👤 Author &amp; Design
 - **Developer &amp; Maintainer**: [@vitalityuser](https://github.com/vitalityuser)
+- **Contributor**: [@ravijordan](https://github.com/ravijordan)
 - **UI Design &amp; Art Direction**: [@vitality_user](https://github.com/vitalityuser)
 - **License**: MIT Open Source
