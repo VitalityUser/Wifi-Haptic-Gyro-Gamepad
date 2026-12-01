@@ -23,13 +23,12 @@ def ciVersionName = propVersionName ? propVersionName.toString() : '1.0.0'
 
 android {
     namespace 'com.antigravity.wifigamepad'
-    compileSdk 35
-    buildToolsVersion '35.0.0'
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.antigravity.wifigamepad'
         minSdk 26
-        targetSdk 35
+        targetSdk 36
         versionCode ciVersionCode
         versionName ciVersionName
     }
