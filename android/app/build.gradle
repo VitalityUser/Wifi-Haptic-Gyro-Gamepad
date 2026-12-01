@@ -16,8 +16,10 @@ def ksKeyPassword = System.getenv('ANDROID_KEY_PASSWORD') ?: keystoreProps.getPr
 def ksFile = ksFilePath ? (new File(ksFilePath).isAbsolute() ? new File(ksFilePath) : rootProject.file(ksFilePath)) : null
 def hasReleaseSigning = ksFile != null && ksPassword && ksKeyAlias && ksKeyPassword && ksFile.exists()
 
-def ciVersionCode = System.getenv('VERSION_CODE')?.isInteger() ? System.getenv('VERSION_CODE').toInteger() : 1
-def ciVersionName = System.getenv('VERSION_NAME') ?: '1.0.0'
+def propVersionCode = project.findProperty('versionCode') ?: System.getenv('VERSION_CODE')
+def propVersionName = project.findProperty('versionName') ?: System.getenv('VERSION_NAME')
+def ciVersionCode = propVersionCode?.toString()?.isInteger() ? propVersionCode.toString().toInteger() : 1
+def ciVersionName = propVersionName ? propVersionName.toString() : '1.0.0'
 
 android {
     namespace 'com.antigravity.wifigamepad'

@@ -150,22 +150,15 @@
 
 ---
 
-## 🛠️ Building from Source &amp; Cloud Releases
-
-### ☁️ Cloud Build (GitHub Actions Signed `.aab` &amp; `.apk`)
-This repository includes `.github/workflows/android-release.yml` to build Play-Store-ready signed **`.aab`** and **`.apk`** binaries automatically on GitHub's cloud runners using an upload keystore stored in GitHub Secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
-- Trigger manually anytime from **Actions > Build Signed Android AAB &amp; APK > Run workflow**, or push a `v*` tag to attach the signed `.aab` and `.apk` to a GitHub Release.
+## 🛠️ Building from Source
 
 ### 💻 Local Android Build (Gradle)
 ```powershell
 cd android
 ./gradlew assembleDebug
-# Or with keystore.properties configured for Play Store release:
-./gradlew bundleRelease assembleRelease
 ```
-The compiled outputs will be located at:
-- Debug APK: `android/app/build/outputs/apk/debug/app-debug.apk`
-- Signed Release AAB: `android/app/build/outputs/bundle/release/app-release.aab`
+The compiled debug APK will be located at:
+`android/app/build/outputs/apk/debug/app-debug.apk`
 
 ---
 
