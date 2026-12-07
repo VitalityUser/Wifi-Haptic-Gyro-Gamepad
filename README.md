@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-FF1744?style=for-the-badge&logo=xbox&logoColor=white" alt="Latest Release" /></a>
-    <a href="https://wifi-gamepad-website.vercel.app/"><img src="https://img.shields.io/badge/Website-Live_Landing_Page-00E5FF?style=for-the-badge&logo=vercel&logoColor=black" alt="Website" /></a>
+    <a href="https://vitalityuser.github.io/Wifi-Haptic-Gyro-Gamepad/"><img src="https://img.shields.io/badge/Website-Live_Landing_Page-00E5FF?style=for-the-badge&logo=githubpages&logoColor=black" alt="Website" /></a>
     <img src="https://img.shields.io/badge/Platform-Android_8.0%2B-22D3EE?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
     <img src="https://img.shields.io/badge/Windows-10_%2F_11_(Xbox_360)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
     <img src="https://img.shields.io/badge/macOS-MacBook_%2F_iMac-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Support" />
