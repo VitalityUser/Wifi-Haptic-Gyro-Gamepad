@@ -57,592 +57,170 @@
 
   <style>
     :root {
-      --bg: #f6f5f2;
+      --bg: #f7f6f3;
       --surface: #ffffff;
+      --surface-soft: #f2f1ec;
       --ink: #141413;
-      --muted: #6c6b66;
+      --muted: #6e6d68;
       --hairline: rgba(20, 20, 19, 0.08);
+      --hairline-2: rgba(20, 20, 19, 0.14);
       --crimson: #e11d48;
-      --blue: #0078d4;
       --serif: "Instrument Serif", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --shadow-soft: 0 24px 60px rgba(24, 24, 22, 0.07);
-      --shadow-float: 0 20px 44px rgba(17, 24, 39, 0.09);
+      --shadow-float: 0 22px 46px rgba(17, 24, 39, 0.08);
+      --shadow-glass: 0 20px 50px rgba(17, 24, 39, 0.12);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       font-family: var(--sans);
-      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f6f5f2 55%, #efede8 100%);
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
 
-    .page-shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 24px 72px;
-    }
-
-    /* Top Bar */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 8px 4px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 1.08rem; letter-spacing: -0.03em; }
+    .brand img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; }
+    .brand sup { font-size: 0.72rem; font-weight: 600; margin-left: -4px; }
+    .flat-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .flat-nav a { color: var(--muted); font-size: 0.86rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; transition: background 0.18s ease, color 0.18s ease; }
+    .flat-nav a:hover, .flat-nav a.active { background: rgba(255, 255, 255, 0.9); color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .btn-dark { display: inline-flex; align-items: center; gap: 8px; background: #141413; color: #ffffff; font-size: 0.85rem; font-weight: 600; padding: 11px 22px; border-radius: 999px; box-shadow: 0 10px 24px rgba(20, 20, 19, 0.14); transition: transform 0.18s ease; }
+    .btn-dark:hover { transform: translateY(-1px); }
+    .btn-light { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: var(--ink); border: 1px solid var(--hairline); font-size: 0.85rem; font-weight: 600; padding: 10px 20px; border-radius: 999px; box-shadow: 0 8px 20px rgba(20, 20, 19, 0.04); transition: transform 0.18s ease; }
+    .btn-light:hover { transform: translateY(-1px); border-color: var(--hairline-2); }
+    .play-dot { width: 18px; height: 18px; border-radius: 999px; background: #141413; color: #ffffff; display: inline-grid; place-items: center; font-size: 0.56rem; padding-left: 1px; }
+
+    .hero { position: relative; padding-top: 26px; min-height: 760px; display: flex; flex-direction: column; justify-content: space-between; }
+    .seal-badge { position: absolute; top: 94px; right: 18px; width: 84px; height: 84px; display: grid; place-items: center; pointer-events: none; z-index: 4; }
+    .seal-svg { width: 84px; height: 84px; animation: spinSlow 24s linear infinite; }
+    .seal-star { position: absolute; font-size: 1.05rem; color: var(--ink); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-copy { position: relative; z-index: 5; text-align: center; max-width: 680px; margin: 0 auto; }
+    h1.hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(3.3rem, 6.4vw, 5.25rem); line-height: 0.94; letter-spacing: -0.028em; margin: 0 0 18px; }
+    h1.hero-title em { font-style: italic; display: block; }
+    .hero-sub { color: var(--muted); font-size: 0.96rem; max-width: 490px; margin: 0 auto 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .orbit-stage { position: relative; height: 455px; margin-top: 8px; display: flex; align-items: flex-end; justify-content: center; perspective: 1200px; }
+    .connector-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .float-note { position: absolute; z-index: 4; width: 196px; background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.98); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-float); }
+    .float-note-left { left: 26px; top: -48px; transform: rotate(-8deg); }
+    .float-note-right { right: 16px; top: 8px; transform: rotate(7deg); }
+    .note-wave { width: 30px; height: 30px; border-radius: 10px; background: #f3f2ee; display: grid; place-items: center; font-size: 0.95rem; margin-bottom: 12px; }
+    .mini-stack { display: flex; align-items: center; margin-bottom: 12px; }
+    .mini-chip { width: 28px; height: 28px; border-radius: 999px; border: 2px solid #ffffff; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; color: #ffffff; margin-left: -7px; background: #141413; }
+    .mini-chip:first-child { margin-left: 0; }
+    .mini-chip.c2 { background: #e11d48; }
+    .mini-chip.c3 { background: #0284c7; }
+    .mini-chip.plus { background: #efeee9; color: var(--ink); }
+    .float-note h2 { font-size: 0.9rem; font-weight: 700; line-height: 1.24; margin: 0 0 6px; }
+    .float-note p { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+
+    .centerpiece-wrap { position: relative; z-index: 2; width: 460px; max-width: 86vw; height: 410px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .centerpiece-img {
+      width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 92%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 92%);
+      filter: contrast(1.06);
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
+    .orbit-ring { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .glass-card {
+      position: absolute; pointer-events: auto; border-radius: 20px; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow-glass); transition: transform 0.3s ease;
     }
-
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      object-fit: cover;
+    .glass-card:hover { transform: translateY(-5px) scale(1.03); }
+    .gc-thumb-left { left: 19%; bottom: 84px; width: 162px; height: 118px; padding: 6px; transform: rotateY(28deg) rotateZ(-4deg); overflow: hidden; }
+    .gc-thumb-left img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; filter: grayscale(100%) contrast(1.18); }
+    .gc-pill-top-left { left: 25%; top: 112px; width: 186px; padding: 15px 17px; transform: rotateY(14deg) rotateZ(-4deg); }
+    .gc-pill-front-left { left: 31%; bottom: 86px; width: 214px; padding: 16px 18px; transform: rotateY(8deg) rotateZ(-2deg); }
+    .gc-pill-right { right: 22%; top: 144px; width: 190px; padding: 16px 18px; transform: rotateY(-14deg) rotateZ(4deg); }
+    .gc-dark-right {
+      right: 17%; bottom: 66px; width: 162px; height: 120px; padding: 14px;
+      background: linear-gradient(145deg, rgba(22, 22, 24, 0.94), rgba(40, 40, 44, 0.88));
+      border-color: rgba(255, 255, 255, 0.16); color: #ffffff;
+      display: flex; flex-direction: column; justify-content: space-between; transform: rotateY(-26deg) rotateZ(4deg);
     }
+    .gc-icon { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .glass-card strong { display: block; font-size: 0.92rem; font-weight: 700; line-height: 1.2; }
+    .glass-card span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .gc-dark-right span { color: #a1a1aa; }
 
-    .brand sup {
-      font-size: 0.62rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-left: 1px;
-    }
+    .hero-corners { position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 24px; margin-top: -54px; }
+    .corner-left, .corner-right { font-size: 0.78rem; color: var(--muted); }
+    .corner-left p { margin: 0 0 8px; line-height: 1.35; }
+    .corner-right { text-align: right; }
+    .corner-right .star { display: block; font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+    .corner-right .rule { width: 20px; height: 1px; background: var(--hairline-2); margin: 0 0 6px auto; }
 
-    .pill-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid var(--hairline);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
-    }
+    .section-block { margin-top: 76px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+    .section-eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--crimson); margin-bottom: 6px; }
+    .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.03; margin: 0; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 450px; font-size: 0.94rem; }
 
-    .pill-nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
-    .pill-nav a:hover,
-    .pill-nav a.active {
-      background: #ffffff;
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .btn-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ink);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(20, 20, 19, 0.16);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-dark:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(20, 20, 19, 0.22);
-    }
-
-    .btn-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: var(--ink);
-      border: 1px solid var(--hairline);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(20, 20, 19, 0.05);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn-light:hover {
-      transform: translateY(-1px);
-      border-color: rgba(20, 20, 19, 0.22);
-    }
-
-    /* Hero Stage */
-    .hero-stage {
-      position: relative;
-      padding: 36px 24px 28px;
-      border-radius: 34px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(246, 245, 242, 0.45) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .seal-badge {
-      position: absolute;
-      top: 34px;
-      right: 48px;
-      width: 82px;
-      height: 82px;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-    }
-
-    .seal-svg {
-      width: 82px;
-      height: 82px;
-      animation: spinSlow 24s linear infinite;
-    }
-
-    .seal-star {
-      position: absolute;
-      font-size: 1.05rem;
-      color: var(--ink);
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    h1.hero-title {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.85rem, 6vw, 4.75rem);
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-      margin: 0 0 16px;
-      color: var(--ink);
-    }
-
-    h1.hero-title em {
-      font-style: italic;
-      display: block;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 550px;
-      margin: 0 auto 24px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    /* Orbit Scene */
-    .orbit-scene {
-      position: relative;
-      min-height: 360px;
-      margin-top: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .connector-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .float-note {
-      position: absolute;
-      z-index: 3;
-      width: 204px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--hairline);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow-float);
-      backdrop-filter: blur(14px);
-    }
-
-    .float-note-left {
-      left: 34px;
-      top: -38px;
-      transform: rotate(-6deg);
-    }
-
-    .float-note-right {
-      right: 34px;
-      top: 12px;
-      transform: rotate(5deg);
-    }
-
-    .note-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: #f1f0ec;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      color: var(--ink);
-    }
-
-    .avatar-strip {
-      display: flex;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .mini-chip {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 2px solid #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-left: -6px;
-      background: #e11d48;
-    }
-
-    .mini-chip:first-child { margin-left: 0; background: #141413; }
-    .mini-chip.c2 { background: #0078d4; }
-    .mini-chip.c3 { background: #10b981; }
-    .mini-chip.plus { background: #f1f0ec; color: var(--ink); font-weight: 700; }
-
-    .float-note h2 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0 0 6px;
-      color: var(--ink);
-    }
-
-    .float-note p {
-      margin: 0;
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .orbit-cluster {
-      position: relative;
-      z-index: 2;
-      width: 580px;
-      max-width: 100%;
-      height: 320px;
-      display: grid;
-      place-items: center;
-    }
-
-    .core-halo {
-      position: relative;
-      width: 184px;
-      height: 184px;
-      border-radius: 44px;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f9ebeb 65%, #f2dddd 100%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 30px 70px rgba(225, 29, 72, 0.16), 0 12px 30px rgba(17, 24, 39, 0.08);
-      display: grid;
-      place-items: center;
-    }
-
-    .core-halo img {
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
-      filter: drop-shadow(0 14px 24px rgba(225, 29, 72, 0.22));
-    }
-
-    .orbit-card {
-      position: absolute;
-      border-radius: 18px;
-      padding: 13px 16px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.8);
-      min-width: 162px;
-      transition: transform 0.25s ease;
-    }
-
-    .orbit-card:hover { transform: translateY(-4px) scale(1.02); }
-
-    .orbit-card .tag-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .dot-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .orbit-card strong { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
-    .orbit-card span { display: block; font-size: 0.72rem; color: var(--muted); }
-
-    .oc-1 { top: 24px; left: 48px; transform: rotate(-4deg); }
-    .oc-2 { bottom: 38px; left: 20px; transform: rotate(-2deg); }
-    .oc-3 { top: 48px; right: 26px; transform: rotate(4deg); }
-    .oc-4 {
-      bottom: 24px;
-      right: 40px;
-      transform: rotate(3deg);
-      background: rgba(20, 22, 27, 0.92);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-    .oc-4 strong { color: #ffffff; }
-    .oc-4 span { color: #9ca3af; }
-
-    .hero-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 8px;
-      padding: 0 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .trust-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chaos-note { text-align: right; }
-    .chaos-note .star { display: block; font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
-
-    /* Sections */
-    .section-block { margin-top: 64px; }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--crimson);
-      margin-bottom: 6px;
-    }
-
-    .section-head h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2rem, 3.6vw, 2.75rem);
-      line-height: 1.05;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 450px;
-      font-size: 0.94rem;
-    }
-
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .screen-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .screen-card img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid var(--hairline);
-    }
-
-    .screen-card h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; }
-    .screen-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 22px;
-      padding: 24px;
+    .screen-card, .bento-card, .dl-card {
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: 22px; padding: 22px;
       box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
     }
+    .screen-card { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 24px; }
+    .screen-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid var(--hairline); }
+    .bento-card h3, .screen-card h3, .dl-card h3 { margin: 0 0 8px; font-size: 1.04rem; font-weight: 700; }
+    .bento-card p, .screen-card p, .dl-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .dl-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--ink); color: #ffffff; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
+    code { background: #f1f0ec; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
 
-    .bento-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .bento-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    code {
-      background: #f1f0ec;
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84em;
-    }
-
-    .download-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .dl-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .dl-card h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 700; }
-    .dl-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
-
-    .footer-bar {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
+    .footer-bar { margin-top: 72px; padding: 24px 0 56px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.86rem; color: var(--muted); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    .footer-links a { color: var(--ink); font-weight: 600; }
     .footer-links a:hover { text-decoration: underline; }
 
-    @media (max-width: 920px) {
-      .pill-nav { display: none; }
-      .float-note, .seal-badge, .connector-svg { display: none; }
-      .showcase-grid, .bento-grid, .steps-grid, .download-row { grid-template-columns: 1fr; }
-      .orbit-scene { min-height: 290px; }
-      .oc-1 { left: 6px; top: 8px; }
-      .oc-2 { left: 6px; bottom: 8px; }
-      .oc-3 { right: 6px; top: 8px; }
-      .oc-4 { right: 6px; bottom: 8px; }
+    @media (max-width: 1024px) {
+      .gc-thumb-left, .gc-dark-right { display: none; }
+      .gc-pill-top-left { left: 10%; }
+      .gc-pill-front-left { left: 12%; }
+      .gc-pill-right { right: 10%; }
+    }
+    @media (max-width: 860px) {
+      .flat-nav, .float-note, .seal-badge, .connector-svg, .orbit-ring { display: none; }
+      .hero { min-height: auto; }
+      .orbit-stage { height: 300px; }
+      .hero-corners { margin-top: 16px; }
+      .showcase-grid, .bento-grid, .steps-grid, .dl-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
+  <div class="container">
     <header class="topbar">
       <a class="brand" href="#top">
         <img src="screenshots/app_icon.png" alt="ArachnidPad WiFi Gamepad App Icon" />
-        <span>ArachnidPad<sup>WIFI GAMEPAD</sup></span>
+        <span>ArachnidPad<sup>°</sup></span>
       </a>
-
-      <nav class="pill-nav" aria-label="Primary Navigation">
+      <nav class="flat-nav" aria-label="Primary Navigation">
         <a href="#showcase" class="active">Showcase</a>
         <a href="#features">Features</a>
         <a href="#how-it-works">Quick Start</a>
         <a href="#download">Downloads</a>
       </nav>
-
       <a class="btn-dark" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk">
         <span>Get APK</span>
         <span aria-hidden="true">↗</span>
@@ -650,15 +228,14 @@
     </header>
 
     <main id="top">
-      <!-- Editorial Hero Stage -->
-      <section class="hero-stage" aria-label="ArachnidPad Overview">
+      <section class="hero" aria-label="ArachnidPad Overview">
         <div class="seal-badge" aria-hidden="true">
           <svg class="seal-svg" viewBox="0 0 100 100">
             <defs>
               <path id="sealCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
             </defs>
             <text fill="#141413" font-size="8.0" font-weight="700" letter-spacing="2.0">
-              <textPath href="#sealCircle">SUB-2MS UDP · XBOX 360 &amp; MAC · </textPath>
+              <textPath href="#sealCircle">SUB-2MS WI-FI · EVERY GAME · </textPath>
             </text>
           </svg>
           <span class="seal-star">✦</span>
@@ -667,105 +244,101 @@
         <div class="hero-copy">
           <h1 class="hero-title">
             Feel every hit
-            <em>over zero-lag Wi-Fi.</em>
+            <em>without any lag.</em>
           </h1>
           <p class="hero-sub">
-            ArachnidPad turns your Android phone into a genuine ViGEmBus Xbox 360 &amp; macOS wireless controller with real Force Feedback Rumble, Gyro Aiming, Touchpad Mouse, and 4-player co-op.
+            ArachnidPad turns your Android phone into a genuine ViGEmBus Xbox 360 &amp; macOS controller with real Force Feedback Rumble — all over Wi-Fi.
           </p>
           <div class="hero-ctas">
             <a class="btn-dark" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk">
-              <span>Download Android APK</span>
+              <span>Download free</span>
               <span aria-hidden="true">→</span>
             </a>
             <a class="btn-light" href="#download">
-              <span>PC &amp; macOS Servers</span>
-            </a>
-            <a class="btn-light" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad">
-              <span>View on GitHub</span>
+              <span class="play-dot" aria-hidden="true">▶</span>
+              <span>PC &amp; Mac servers</span>
             </a>
           </div>
         </div>
 
-        <div class="orbit-scene">
-          <svg class="connector-svg" viewBox="0 0 1100 360" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M 140 50 Q 190 250 380 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
-            <path d="M 960 110 Q 910 275 720 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
+        <div class="orbit-stage">
+          <svg class="connector-svg" viewBox="0 0 1200 455" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 120 40 Q 175 290 365 265" fill="none" stroke="rgba(20,20,19,0.12)" stroke-width="1.2" />
+            <path d="M 1080 110 Q 1020 310 835 265" fill="none" stroke="rgba(20,20,19,0.12)" stroke-width="1.2" />
           </svg>
 
           <aside class="float-note float-note-left">
-            <div class="note-icon">🎮</div>
+            <div class="note-wave">🎮</div>
             <h2>True Xbox 360 ViGEmBus driver.</h2>
-            <p>Instant plug-and-play compatibility across Steam, Game Pass, and Epic Games.</p>
+            <p>Instant support across Steam, Game Pass, and emulators.</p>
           </aside>
 
           <aside class="float-note float-note-right">
-            <div class="avatar-strip" aria-hidden="true">
+            <div class="mini-stack" aria-hidden="true">
               <span class="mini-chip">P1</span>
               <span class="mini-chip c2">P2</span>
               <span class="mini-chip c3">P3</span>
-              <span class="mini-chip plus">P4</span>
+              <span class="mini-chip plus">+</span>
             </div>
-            <h2>4-player local couch co-op.</h2>
-            <p>Auto-assigns Player 1–4 slots over local Wi-Fi on Windows PC &amp; Mac.</p>
+            <h2>4 players, anytime, anywhere.</h2>
+            <p>Auto-discovery joins Windows PC &amp; Mac in one tap.</p>
           </aside>
 
-          <div class="orbit-cluster">
-            <div class="core-halo">
-              <img src="screenshots/app_icon.png" alt="ArachnidPad Core Icon" />
+          <div class="centerpiece-wrap">
+            <img class="centerpiece-img" src="screenshots/hero_center.jpg" alt="Studio wireless gamepad centerpiece for ArachnidPad" />
+          </div>
+
+          <div class="orbit-ring">
+            <div class="glass-card gc-thumb-left">
+              <img src="screenshots/hardware_concept.jpg" alt="ArachnidPad Hardware Studio Concept" />
             </div>
 
-            <div class="orbit-card oc-1">
-              <div class="tag-row">
-                <span class="dot-badge" style="background:#e11d48;">📳</span>
-                <strong>Haptic Rumble</strong>
-              </div>
-              <span>Real PC force feedback</span>
+            <div class="glass-card gc-pill-top-left">
+              <div class="gc-icon" style="background:#a3e635;color:#141413;">📳</div>
+              <strong>Haptics</strong>
+              <span>Real PC force-feedback rumble</span>
             </div>
 
-            <div class="orbit-card oc-2">
-              <div class="tag-row">
-                <span class="dot-badge" style="background:#0078d4;">🏎️</span>
-                <strong>Dual Gyro Aim</strong>
-              </div>
-              <span>Tilt steer &amp; FPS precision</span>
+            <div class="glass-card gc-pill-front-left">
+              <div class="gc-icon" style="background:#a855f7;">🏎️</div>
+              <strong>Dual Gyro</strong>
+              <span>Racing steer &amp; FPS micro-aim</span>
             </div>
 
-            <div class="orbit-card oc-3">
-              <div class="tag-row">
-                <span class="dot-badge" style="background:#10b981;">🖱️</span>
-                <strong>Touchpad Mode</strong>
-              </div>
-              <span>Steer launchers &amp; desktop</span>
+            <div class="glass-card gc-pill-right">
+              <div class="gc-icon" style="background:#e11d48;">🖱️</div>
+              <strong>Touchpad</strong>
+              <span>0.2x – 3.0x trackpad mouse</span>
             </div>
 
-            <div class="orbit-card oc-4">
-              <div class="tag-row">
-                <span class="dot-badge" style="background:#e11d48;">⚡</span>
-                <strong>&lt;2ms UDP 120Hz</strong>
+            <div class="glass-card gc-dark-right">
+              <div class="gc-icon" style="background:rgba(255,255,255,0.14);">⚡</div>
+              <div>
+                <strong>&lt;2ms UDP</strong>
+                <span>120 Hz · 20-byte packet</span>
               </div>
-              <span>18 Hz Turbo rapid-fire</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-bottom">
-          <div class="trust-stack">
-            <span>Android 8.0+ · Windows 10/11 (ViGEmBus) · macOS Apple Silicon &amp; Intel · MIT.</span>
-            <div class="avatar-strip" aria-hidden="true" style="margin-bottom:0;">
+        <div class="hero-corners">
+          <div class="corner-left">
+            <p>Open-source MIT controller for<br />Android, Windows &amp; macOS.</p>
+            <div class="mini-stack" aria-hidden="true" style="margin-bottom:0;">
               <span class="mini-chip">WIN</span>
               <span class="mini-chip c2">MAC</span>
-              <span class="mini-chip c3">120Hz</span>
-              <span class="mini-chip plus">MIT</span>
+              <span class="mini-chip c3">120</span>
+              <span class="mini-chip plus">+</span>
             </div>
           </div>
-          <div class="chaos-note">
+          <div class="corner-right">
             <span class="star" aria-hidden="true">✦</span>
+            <div class="rule" aria-hidden="true"></div>
             <span>Zero cables.<br />Real haptics.</span>
           </div>
         </div>
       </section>
 
-      <!-- Visual Hardware & Controller Showcase -->
       <section id="showcase" class="section-block">
         <div class="section-head">
           <div>
@@ -774,7 +347,6 @@
           </div>
           <p>Designed with responsive analog sticks, triggers, bidirectional rumble, and instant one-tap server discovery.</p>
         </div>
-
         <div class="showcase-grid">
           <article class="screen-card">
             <img src="screenshots/hardware_concept.jpg" alt="ArachnidPad Hardware Concept 3D Render" loading="lazy" />
@@ -793,7 +365,6 @@
         </div>
       </section>
 
-      <!-- Features Bento Grid -->
       <section id="features" class="section-block">
         <div class="section-head">
           <div>
@@ -802,7 +373,6 @@
           </div>
           <p>Everything needed for racing sims, FPS gyro aiming, desktop launchers, and local multiplayer across Windows and macOS.</p>
         </div>
-
         <div class="bento-grid">
           <article class="bento-card">
             <h3>Native Xbox 360 Emulation</h3>
@@ -831,7 +401,6 @@
         </div>
       </section>
 
-      <!-- Quick Start -->
       <section id="how-it-works" class="section-block">
         <div class="section-head">
           <div>
@@ -840,7 +409,6 @@
           </div>
           <p>Automatic LAN discovery connects your Android device to Windows or macOS with zero manual IP configuration.</p>
         </div>
-
         <div class="steps-grid">
           <article class="bento-card">
             <div class="step-num">1</div>
@@ -860,7 +428,6 @@
         </div>
       </section>
 
-      <!-- Downloads -->
       <section id="download" class="section-block">
         <div class="section-head">
           <div>
@@ -869,8 +436,7 @@
           </div>
           <p>All release binaries and companion server bundles are hosted openly on GitHub Releases under the MIT license.</p>
         </div>
-
-        <div class="download-row">
+        <div class="dl-grid">
           <article class="dl-card">
             <div>
               <h3>Android App</h3>
@@ -881,7 +447,6 @@
               <span aria-hidden="true">↓</span>
             </a>
           </article>
-
           <article class="dl-card">
             <div>
               <h3>Windows PC Server</h3>
@@ -892,7 +457,6 @@
               <span aria-hidden="true">↓</span>
             </a>
           </article>
-
           <article class="dl-card">
             <div>
               <h3>macOS Server</h3>
