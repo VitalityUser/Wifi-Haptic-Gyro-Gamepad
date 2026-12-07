@@ -51,360 +51,873 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #07080D;
-      --card-bg: rgba(18, 20, 31, 0.75);
-      --card-border: rgba(255, 23, 68, 0.25);
-      --crimson: #FF1744;
-      --crimson-glow: rgba(255, 23, 68, 0.4);
-      --cyan: #00E5FF;
-      --text: #F0F2F8;
-      --text-muted: #8E95A8;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #6c6b66;
+      --hairline: rgba(20, 20, 19, 0.08);
+      --crimson: #e11d48;
+      --blue: #0078d4;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-soft: 0 24px 60px rgba(24, 24, 22, 0.07);
+      --shadow-float: 0 20px 44px rgba(17, 24, 39, 0.09);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: radial-gradient(circle at 50% 0%, #170A10 0%, var(--bg) 70%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f6f5f2 55%, #efede8 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1100px;
+
+    .page-shell {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 24px;
+      padding: 20px 24px 72px;
     }
-    header {
-      text-align: center;
-      padding: 60px 0 40px;
-    }
-    .app-icon {
-      width: 120px;
-      height: 120px;
-      border-radius: 28px;
-      box-shadow: 0 10px 40px var(--crimson-glow);
-      margin-bottom: 24px;
-      border: 2px solid var(--crimson);
-    }
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #FFFFFF 40%, var(--crimson) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-    }
-    .tagline {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      max-width: 760px;
-      margin: 0 auto 28px;
-    }
-    .badges {
+
+    /* Top Bar */
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
-    .badge {
-      display: inline-flex;
       align-items: center;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: rgba(255, 23, 68, 0.12);
-      border: 1px solid rgba(255, 23, 68, 0.3);
-      color: #FF8A80;
-    }
-    .badge.cyan {
-      background: rgba(0, 229, 255, 0.12);
-      border-color: rgba(0, 229, 255, 0.3);
-      color: #80D8FF;
-    }
-    .badge.green {
-      background: rgba(0, 230, 118, 0.12);
-      border-color: rgba(0, 230, 118, 0.3);
-      color: #69F0AE;
-    }
-    .cta-group {
-      display: flex;
+      justify-content: space-between;
       gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
+      padding: 8px 4px 24px;
     }
-    .btn {
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 1.05rem;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
       font-weight: 700;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--crimson) 0%, #D50000 100%);
-      color: #FFFFFF;
-      box-shadow: 0 6px 25px var(--crimson-glow);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 35px rgba(255, 23, 68, 0.6);
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-    }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
-      transform: translateY(-2px);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
     }
 
-    /* Showcase grid */
-    .showcase {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin: 50px 0;
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
     }
-    .showcase-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px;
+
+    .brand sup {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 1px;
+    }
+
+    .pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--hairline);
       backdrop-filter: blur(12px);
-      text-align: center;
-    }
-    .showcase-card img {
-      width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      margin-top: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
     }
 
-    /* Features Grid */
-    .features-section {
-      margin: 60px 0;
+    .pill-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .section-title {
-      font-size: 2rem;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 36px;
+
+    .pill-nav a:hover,
+    .pill-nav a.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
-    .features-grid {
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(20, 20, 19, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-dark:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(20, 20, 19, 0.22);
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(20, 20, 19, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-1px);
+      border-color: rgba(20, 20, 19, 0.22);
+    }
+
+    /* Hero Stage */
+    .hero-stage {
+      position: relative;
+      padding: 36px 24px 28px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(246, 245, 242, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .seal-badge {
+      position: absolute;
+      top: 34px;
+      right: 48px;
+      width: 82px;
+      height: 82px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 24px;
-      transition: all 0.25s ease;
-    }
-    .feature-card:hover {
-      border-color: var(--crimson);
-      transform: translateY(-3px);
-    }
-    .feature-icon {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-    .feature-card h3 {
-      font-size: 1.25rem;
-      color: #FFFFFF;
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      place-items: center;
+      pointer-events: none;
     }
 
-    /* Quickstart */
-    .quickstart-box {
-      background: linear-gradient(135deg, rgba(255, 23, 68, 0.08) 0%, rgba(18, 20, 31, 0.8) 100%);
-      border: 1px solid var(--crimson);
-      border-radius: 20px;
-      padding: 36px;
-      margin: 50px 0;
+    .seal-svg {
+      width: 82px;
+      height: 82px;
+      animation: spinSlow 24s linear infinite;
     }
-    .step-item {
+
+    .seal-star {
+      position: absolute;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h1.hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      display: block;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 550px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-ctas {
       display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
-    .step-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--crimson);
-      color: white;
-      font-weight: bold;
+
+    /* Orbit Scene */
+    .orbit-scene {
+      position: relative;
+      min-height: 360px;
+      margin-top: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-    code {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: #FF8A80;
-      font-family: Consolas, monospace;
     }
 
-    footer {
-      text-align: center;
-      padding: 40px 0;
-      color: var(--text-muted);
+    .connector-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .float-note {
+      position: absolute;
+      z-index: 3;
+      width: 204px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px);
+    }
+
+    .float-note-left {
+      left: 34px;
+      top: -38px;
+      transform: rotate(-6deg);
+    }
+
+    .float-note-right {
+      right: 34px;
+      top: 12px;
+      transform: rotate(5deg);
+    }
+
+    .note-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f0ec;
+      display: grid;
+      place-items: center;
       font-size: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    footer a {
-      color: var(--crimson);
-      text-decoration: none;
+      margin-bottom: 12px;
+      color: var(--ink);
     }
 
-    @media (max-width: 768px) {
-      .showcase { grid-template-columns: 1fr; }
-      h1 { font-size: 2.1rem; }
+    .avatar-strip {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .mini-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-left: -6px;
+      background: #e11d48;
+    }
+
+    .mini-chip:first-child { margin-left: 0; background: #141413; }
+    .mini-chip.c2 { background: #0078d4; }
+    .mini-chip.c3 { background: #10b981; }
+    .mini-chip.plus { background: #f1f0ec; color: var(--ink); font-weight: 700; }
+
+    .float-note h2 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .float-note p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .orbit-cluster {
+      position: relative;
+      z-index: 2;
+      width: 580px;
+      max-width: 100%;
+      height: 320px;
+      display: grid;
+      place-items: center;
+    }
+
+    .core-halo {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 44px;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f9ebeb 65%, #f2dddd 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 30px 70px rgba(225, 29, 72, 0.16), 0 12px 30px rgba(17, 24, 39, 0.08);
+      display: grid;
+      place-items: center;
+    }
+
+    .core-halo img {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      filter: drop-shadow(0 14px 24px rgba(225, 29, 72, 0.22));
+    }
+
+    .orbit-card {
+      position: absolute;
+      border-radius: 18px;
+      padding: 13px 16px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.8);
+      min-width: 162px;
+      transition: transform 0.25s ease;
+    }
+
+    .orbit-card:hover { transform: translateY(-4px) scale(1.02); }
+
+    .orbit-card .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dot-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .orbit-card strong { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .orbit-card span { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .oc-1 { top: 24px; left: 48px; transform: rotate(-4deg); }
+    .oc-2 { bottom: 38px; left: 20px; transform: rotate(-2deg); }
+    .oc-3 { top: 48px; right: 26px; transform: rotate(4deg); }
+    .oc-4 {
+      bottom: 24px;
+      right: 40px;
+      transform: rotate(3deg);
+      background: rgba(20, 22, 27, 0.92);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .oc-4 strong { color: #ffffff; }
+    .oc-4 span { color: #9ca3af; }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 8px;
+      padding: 0 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .trust-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chaos-note { text-align: right; }
+    .chaos-note .star { display: block; font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+
+    /* Sections */
+    .section-block { margin-top: 64px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 450px;
+      font-size: 0.94rem;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .screen-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+    }
+
+    .screen-card h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; }
+    .screen-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
+    }
+
+    .bento-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .bento-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    code {
+      background: #f1f0ec;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+
+    .download-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dl-card h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 700; }
+    .dl-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    .footer-bar {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 920px) {
+      .pill-nav { display: none; }
+      .float-note, .seal-badge, .connector-svg { display: none; }
+      .showcase-grid, .bento-grid, .steps-grid, .download-row { grid-template-columns: 1fr; }
+      .orbit-scene { min-height: 290px; }
+      .oc-1 { left: 6px; top: 8px; }
+      .oc-2 { left: 6px; bottom: 8px; }
+      .oc-3 { right: 6px; top: 8px; }
+      .oc-4 { right: 6px; bottom: 8px; }
     }
   </style>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <img src="screenshots/app_icon.png" alt="ArachnidPad WiFi Gamepad App Icon" />
+        <span>ArachnidPad<sup>WIFI GAMEPAD</sup></span>
+      </a>
 
-  <div class="container">
-    <header>
-      <img src="screenshots/app_icon.png" alt="ArachnidPad WiFi Gamepad App Icon" class="app-icon">
-      <h1>ArachnidPad 🕷️ — WiFi Gamepad</h1>
-      <p class="tagline"><b>Crimson Arachnid Edition</b> | Ultra-low latency Android Wi-Fi game controller with genuine ViGEmBus Xbox 360 emulation, Force Feedback Rumble, Gyro Motion & 4-Player Local Co-Op.</p>
+      <nav class="pill-nav" aria-label="Primary Navigation">
+        <a href="#showcase" class="active">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">Quick Start</a>
+        <a href="#download">Downloads</a>
+      </nav>
 
-      <div class="badges">
-        <span class="badge">Platform: Android 8.0+</span>
-        <span class="badge" style="background: rgba(0, 120, 212, 0.15); border-color: rgba(0, 120, 212, 0.4); color: #60A5FA;">Windows 10 / 11 (Xbox 360)</span>
-        <span class="badge" style="background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); color: #F3F4F6;">macOS (MacBook / iMac)</span>
-        <span class="badge cyan">Latency: &lt; 2ms (UDP 120Hz)</span>
-        <span class="badge green">Emulation: Xbox 360 (ViGEmBus)</span>
-        <span class="badge">Multi-Player: 4-Player Local Co-Op</span>
-        <span class="badge cyan">License: MIT Open Source</span>
-      </div>
-
-      <div class="cta-group">
-        <a href="https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/WiFiGamepad.apk" class="btn btn-primary">
-          📱 Download Android APK
-        </a>
-        <a href="https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-PC-Server.zip" class="btn btn-primary" style="background: linear-gradient(135deg, #0078D4 0%, #004C8C 100%); box-shadow: 0 6px 25px rgba(0, 120, 212, 0.4);">
-          💻 Download Windows Server
-        </a>
-        <a href="https://github.com/VitalityUser/wifi-gamepad/releases/download/v1.0.0/ArachnidPad-Mac-Server.zip" class="btn btn-primary" style="background: linear-gradient(135deg, #374151 0%, #1F2937 100%); box-shadow: 0 6px 25px rgba(75, 85, 99, 0.4);">
-          🍎 Download macOS Server
-        </a>
-        <a href="https://github.com/VitalityUser/wifi-gamepad" class="btn btn-secondary">
-          ⭐ View on GitHub
-        </a>
-      </div>
+      <a class="btn-dark" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk">
+        <span>Get APK</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </header>
 
-    <div class="showcase">
-      <div class="showcase-card">
-        <h3>🕷️ Hardware Studio Concept</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Custom Xbox Crimson Arachnid Edition controller design.</p>
-        <img src="screenshots/hardware_concept.jpg" alt="ArachnidPad Hardware Concept 3D Render">
-      </div>
-      <div class="showcase-card">
-        <h3>🎮 Real-Time Android Touch Interface</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Sub-2ms responsiveness with dual sticks, triggers, haptics & quick toggles.</p>
-        <img src="screenshots/app_preview.png" alt="ArachnidPad Android Touchscreen Controller UI Mockup">
-      </div>
-    </div>
+    <main id="top">
+      <!-- Editorial Hero Stage -->
+      <section class="hero-stage" aria-label="ArachnidPad Overview">
+        <div class="seal-badge" aria-hidden="true">
+          <svg class="seal-svg" viewBox="0 0 100 100">
+            <defs>
+              <path id="sealCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+            </defs>
+            <text fill="#141413" font-size="8.0" font-weight="700" letter-spacing="2.0">
+              <textPath href="#sealCircle">SUB-2MS UDP · XBOX 360 &amp; MAC · </textPath>
+            </text>
+          </svg>
+          <span class="seal-star">✦</span>
+        </div>
 
-    <section class="features-section">
-      <h2 class="section-title">Built for Console-Grade PC Gaming</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🎮</div>
-          <h3>100% Native Xbox 360 Emulation</h3>
-          <p>Uses the official ViGEmBus driver so Windows and games detect a genuine Microsoft Xbox 360 gamepad out of the box with Steam, Game Pass, and Epic Games.</p>
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Feel every hit
+            <em>over zero-lag Wi-Fi.</em>
+          </h1>
+          <p class="hero-sub">
+            ArachnidPad turns your Android phone into a genuine ViGEmBus Xbox 360 &amp; macOS wireless controller with real Force Feedback Rumble, Gyro Aiming, Touchpad Mouse, and 4-player co-op.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn-dark" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk">
+              <span>Download Android APK</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn-light" href="#download">
+              <span>PC &amp; macOS Servers</span>
+            </a>
+            <a class="btn-light" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad">
+              <span>View on GitHub</span>
+            </a>
+          </div>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">📳</div>
-          <h3>Bidirectional Force Feedback (Rumble)</h3>
-          <p>PC game vibration signals are streamed in real time to your phone's vibration motors. Feel every collision, weapon discharge, and curb strike.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏎️</div>
-          <h3>Dual Gyro Motion Controls</h3>
-          <p>Tilt your smartphone like a steering wheel in racing games, or tilt for sub-millimeter precision crosshair aiming in first-person shooters.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>18 Hz Rapid-Fire Turbo</h3>
-          <p>Hardware-timed rapid fire allows continuous automatic firing on action buttons and triggers by holding them down.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🖱️</div>
-          <h3>Touchpad Mouse Mode</h3>
-          <p>Turn your phone into a PC trackpad. Glide to steer the cursor and tap to click for easy navigation of game launchers and desktop windows.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🍎</div>
-          <h3>Dedicated macOS &amp; MacBook Server</h3>
-          <p>Native CoreGraphics event simulation for macOS (Apple Silicon &amp; Intel). Enjoy wireless gaming in Apple Arcade, native Mac games, and emulators (OpenEmu, Dolphin, RPCS3).</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👥</div>
-          <h3>4-Player Local Co-Op</h3>
-          <p>Connect up to 4 phones simultaneously on the same Wi-Fi network. The PC server automatically assigns Player 1 through Player 4 virtual slots.</p>
-        </div>
-      </div>
-    </section>
 
-    <div class="quickstart-box">
-      <h2 style="font-size: 1.6rem; margin-bottom: 20px;">⚡ Quick Start Guide</h2>
-      <div class="step-item">
-        <div class="step-num">1</div>
-        <div>
-          <b>Run the Companion Server (Windows PC or MacBook)</b><br/>
-          • <b>On Windows 10 / 11:</b> Extract <code>ArachnidPad-PC-Server.zip</code> and run <code>start_server.bat</code>.<br/>
-          • <b>On macOS (MacBook / iMac):</b> Extract <code>ArachnidPad-Mac-Server.zip</code> and double-click <code>start_server.command</code>.
-        </div>
-      </div>
-      <div class="step-item">
-        <div class="step-num">2</div>
-        <div>
-          <b>Install the APK on Your Android Device</b><br/>
-          Download and open <code>WiFiGamepad.apk</code> on any Android 8.0+ smartphone.
-        </div>
-      </div>
-      <div class="step-item">
-        <div class="step-num">3</div>
-        <div>
-          <b>Auto-Connect &amp; Play</b><br/>
-          Ensure both devices are on the same Wi-Fi. The phone will auto-discover your Windows PC or MacBook and connect instantly. Start your game and play!
-        </div>
-      </div>
-    </div>
+        <div class="orbit-scene">
+          <svg class="connector-svg" viewBox="0 0 1100 360" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 140 50 Q 190 250 380 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
+            <path d="M 960 110 Q 910 275 720 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
+          </svg>
 
-    <footer>
-      <p>Created with ❤️ by <a href="https://github.com/vitalityuser">@vitalityuser</a> · Licensed under MIT Open Source</p>
-      <p style="margin-top: 8px;">ArachnidPad 🕷️ — WiFi Gamepad (Crimson Arachnid Edition) is an independent open-source project.</p>
+          <aside class="float-note float-note-left">
+            <div class="note-icon">🎮</div>
+            <h2>True Xbox 360 ViGEmBus driver.</h2>
+            <p>Instant plug-and-play compatibility across Steam, Game Pass, and Epic Games.</p>
+          </aside>
+
+          <aside class="float-note float-note-right">
+            <div class="avatar-strip" aria-hidden="true">
+              <span class="mini-chip">P1</span>
+              <span class="mini-chip c2">P2</span>
+              <span class="mini-chip c3">P3</span>
+              <span class="mini-chip plus">P4</span>
+            </div>
+            <h2>4-player local couch co-op.</h2>
+            <p>Auto-assigns Player 1–4 slots over local Wi-Fi on Windows PC &amp; Mac.</p>
+          </aside>
+
+          <div class="orbit-cluster">
+            <div class="core-halo">
+              <img src="screenshots/app_icon.png" alt="ArachnidPad Core Icon" />
+            </div>
+
+            <div class="orbit-card oc-1">
+              <div class="tag-row">
+                <span class="dot-badge" style="background:#e11d48;">📳</span>
+                <strong>Haptic Rumble</strong>
+              </div>
+              <span>Real PC force feedback</span>
+            </div>
+
+            <div class="orbit-card oc-2">
+              <div class="tag-row">
+                <span class="dot-badge" style="background:#0078d4;">🏎️</span>
+                <strong>Dual Gyro Aim</strong>
+              </div>
+              <span>Tilt steer &amp; FPS precision</span>
+            </div>
+
+            <div class="orbit-card oc-3">
+              <div class="tag-row">
+                <span class="dot-badge" style="background:#10b981;">🖱️</span>
+                <strong>Touchpad Mode</strong>
+              </div>
+              <span>Steer launchers &amp; desktop</span>
+            </div>
+
+            <div class="orbit-card oc-4">
+              <div class="tag-row">
+                <span class="dot-badge" style="background:#e11d48;">⚡</span>
+                <strong>&lt;2ms UDP 120Hz</strong>
+              </div>
+              <span>18 Hz Turbo rapid-fire</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="trust-stack">
+            <span>Android 8.0+ · Windows 10/11 (ViGEmBus) · macOS Apple Silicon &amp; Intel · MIT.</span>
+            <div class="avatar-strip" aria-hidden="true" style="margin-bottom:0;">
+              <span class="mini-chip">WIN</span>
+              <span class="mini-chip c2">MAC</span>
+              <span class="mini-chip c3">120Hz</span>
+              <span class="mini-chip plus">MIT</span>
+            </div>
+          </div>
+          <div class="chaos-note">
+            <span class="star" aria-hidden="true">✦</span>
+            <span>Zero cables.<br />Real haptics.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visual Hardware & Controller Showcase -->
+      <section id="showcase" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Crimson Arachnid Edition</div>
+            <h2>Hardware craft meets<br />zero-latency touch.</h2>
+          </div>
+          <p>Designed with responsive analog sticks, triggers, bidirectional rumble, and instant one-tap server discovery.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="screen-card">
+            <img src="screenshots/hardware_concept.jpg" alt="ArachnidPad Hardware Concept 3D Render" loading="lazy" />
+            <div>
+              <h3>Hardware Studio Concept</h3>
+              <p>Custom Xbox Crimson Arachnid Edition layout mapped to genuine ViGEmBus virtual hardware on Windows.</p>
+            </div>
+          </article>
+          <article class="screen-card">
+            <img src="screenshots/app_preview.png" alt="ArachnidPad Android Touchscreen Controller UI Mockup" loading="lazy" />
+            <div>
+              <h3>Real-Time Android Touch Interface</h3>
+              <p>Sub-2ms 120Hz UDP packet stream with dual analog sticks, LT/RT triggers, gyro toggles, and touchpad mode.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section id="features" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Console-Grade Features</div>
+            <h2>Not another laggy<br />virtual controller.</h2>
+          </div>
+          <p>Everything needed for racing sims, FPS gyro aiming, desktop launchers, and local multiplayer across Windows and macOS.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <h3>Native Xbox 360 Emulation</h3>
+            <p>Uses the official ViGEmBus driver on Windows so Steam, Xbox Game Pass, and Epic Games detect a genuine Xbox 360 controller immediately.</p>
+          </article>
+          <article class="bento-card">
+            <h3>Bidirectional Force Feedback</h3>
+            <p>PC game vibration events stream back over Wi-Fi directly to your phone's haptics — feel collisions, weapons, and road curbs in real time.</p>
+          </article>
+          <article class="bento-card">
+            <h3>Dual Gyro Motion Controls</h3>
+            <p>Tilt your phone like a steering wheel in racing titles or switch to fine crosshair gyro aiming in shooters.</p>
+          </article>
+          <article class="bento-card">
+            <h3>18 Hz Rapid-Fire Turbo</h3>
+            <p>Hardware-timed rapid fire allows continuous automatic actuation on action buttons and triggers by holding them down.</p>
+          </article>
+          <article class="bento-card">
+            <h3>Touchpad Mouse Mode</h3>
+            <p>Switch seamlessly into PC trackpad mode to glide the cursor and click through game launchers without leaving the couch.</p>
+          </article>
+          <article class="bento-card">
+            <h3>macOS &amp; 4-Player Local Co-Op</h3>
+            <p>Native CoreGraphics macOS server (Apple Silicon &amp; Intel) plus automatic P1–P4 slot assignment on shared Wi-Fi networks.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quick Start -->
+      <section id="how-it-works" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Quick Start</div>
+            <h2>Playing in three steps.</h2>
+          </div>
+          <p>Automatic LAN discovery connects your Android device to Windows or macOS with zero manual IP configuration.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="bento-card">
+            <div class="step-num">1</div>
+            <h3>Run Companion Server</h3>
+            <p>On Windows 10/11 run <code>start_server.bat</code>. On macOS double-click <code>start_server.command</code>.</p>
+          </article>
+          <article class="bento-card">
+            <div class="step-num">2</div>
+            <h3>Install Android APK</h3>
+            <p>Install <code>Wifi-Haptic-Gyro-Gamepad.apk</code> on Android 8.0+ and allow vibration permissions.</p>
+          </article>
+          <article class="bento-card">
+            <div class="step-num">3</div>
+            <h3>Auto-Connect &amp; Play</h3>
+            <p>Join the same Wi-Fi network, tap your discovered PC or Mac in the app, and launch any game.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section id="download" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">v1.0.0 Release</div>
+            <h2>Downloads for phone,<br />Windows &amp; Mac.</h2>
+          </div>
+          <p>All release binaries and companion server bundles are hosted openly on GitHub Releases under the MIT license.</p>
+        </div>
+
+        <div class="download-row">
+          <article class="dl-card">
+            <div>
+              <h3>Android App</h3>
+              <p><code>Wifi-Haptic-Gyro-Gamepad.apk</code> for Android 8.0+ devices with gyro &amp; haptic feedback.</p>
+            </div>
+            <a class="btn-dark" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad.apk">
+              <span>Download APK</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>Windows PC Server</h3>
+              <p><code>Wifi-Haptic-Gyro-Gamepad-PC-Server.zip</code> with ViGEmBus Xbox 360 support for Windows 10/11.</p>
+            </div>
+            <a class="btn-light" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-PC-Server.zip">
+              <span>Download PC Server</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>macOS Server</h3>
+              <p><code>Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip</code> for Apple Silicon &amp; Intel Macs.</p>
+            </div>
+            <a class="btn-light" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad/releases/download/v1.0.0/Wifi-Haptic-Gyro-Gamepad-Mac-Server.zip">
+              <span>Download Mac Server</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div>
+        <strong>ArachnidPad — Wifi-Haptic-Gyro-Gamepad</strong> · Dev : <a href="https://github.com/VitalityUser" style="color:inherit;">VitalityUser</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad">GitHub Repository</a>
+        <a href="https://github.com/VitalityUser/plexo-android">Plexo Android</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/VitalityUser">github.com/VitalityUser</a>
+      </div>
     </footer>
   </div>
-
 </body>
 </html>
